@@ -28,6 +28,6 @@ scripts/check-plugins.py            # marketplaces and manifests agree
   It is distributed the way that harness expects.
 - **Versions come from intentional.** Each plugin is a release unit at `plugins/<name>`, projected into every harness manifest and `docs/user/docs.yml`.
   Its public docs are the docs unit `<name>-docs` at `docs/user/<name>/`, published to [wyrd.foo](https://wyrd.foo).
-  The default first version for a plugin released here is `0.1.0`. Record a
-  `major` intent to reach it from an untagged release unit. `intentional apply` puts
-  the intent's text under **Breaking** in the plugin's changelog.
+  The default first version for a plugin released here is `0.1.0`.
+  Record a `major` intent to reach it from an untagged release unit.
+  `intentional apply` puts the intent's text under **Breaking** in the plugin's changelog.
