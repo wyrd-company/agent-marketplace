@@ -16,6 +16,11 @@ products:
       git shim and `git operator` command from workspace-dotfiles.
     status: preview
     category: Git & Review
+    nav:
+      - section: How-to guides
+        groups:
+          - group: Setup
+            pages: [getting-started]
     highlights:
       - Reminds the agent at session start, resume and compaction which operator the thread commits as.
       - Asks the agent to have the user register an operator before the thread's first commit, push or fetch.
