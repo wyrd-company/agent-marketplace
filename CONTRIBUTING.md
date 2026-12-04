@@ -17,17 +17,8 @@ docs/user/<name>/                   # each plugin's public docs unit
 scripts/check-plugins.py            # marketplaces and manifests agree
 ```
 
-- **A plugin is one folder.** Each harness has its own manifest in that folder, and the plugin elements are shared.
-  Harnesses copy a plugin's folder into their cache, so a plugin cannot use files outside it.
-  Claude Code and Codex use the same `hooks/hooks.json` format, and Codex also sets `CLAUDE_PLUGIN_ROOT`.
-- **Each marketplace lists only plugins with a manifest for its harness.** Codex reads `.claude-plugin/` files when its own are missing.
-  A Codex-only plugin has only `.codex-plugin/`; a Claude-only one has only `.claude-plugin/`.
-- **Plugins with their own repo stay there.** This repo only lists them in the marketplaces, and their docs publish from their own repo.
-  A plugin's source lives here only when it has no other home.
-- **Harnesses with code plugins (opencode, pi) get a thin adapter in the plugin's folder.** The adapter calls the same `scripts/`.
-  It is distributed the way that harness expects.
-- **Versions come from intentional.** Each plugin is a release unit at `plugins/<name>`, projected into every harness manifest and `docs/user/docs.yml`.
-  Its public docs are the docs unit `<name>-docs` at `docs/user/<name>/`, published to [wyrd.foo](https://wyrd.foo).
-  The default first version for a plugin released here is `0.1.0`.
-  Record a `major` intent to reach it from an untagged release unit.
-  `intentional apply` puts the intent's text under **Breaking** in the plugin's changelog.
+- **A plugin is one folder.** Each harness has its own manifest in that folder, and the plugin elements are shared. Harnesses copy a plugin's folder into their cache, so a plugin cannot use files outside it. Claude Code and Codex use the same `hooks/hooks.json` format, and Codex also sets `CLAUDE_PLUGIN_ROOT`.
+- **Each marketplace lists only plugins with a manifest for its harness.** Codex reads `.claude-plugin/` files when its own are missing. A Codex-only plugin has only `.codex-plugin/`; a Claude-only one has only `.claude-plugin/`.
+- **Plugins with their own repo stay there.** This repo only lists them in the marketplaces, and their docs publish from their own repo. A plugin's source lives here only when it has no other home.
+- **Harnesses with code plugins (opencode, pi) get a thin adapter in the plugin's folder.** The adapter calls the same `scripts/`. It is distributed the way that harness expects.
+- **Versions come from intentional.** Each plugin is a release unit at `plugins/<name>`, projected into every harness manifest and `docs/user/docs.yml`. Its public docs are the docs unit `<name>-docs` at `docs/user/<name>/`, published to [wyrd.foo](https://wyrd.foo). The default first version for a plugin released here is `0.1.0`. Record a `major` intent to reach it from an untagged release unit. `intentional apply` puts the intent's text under **Breaking** in the plugin's changelog.

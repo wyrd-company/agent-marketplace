@@ -6,8 +6,8 @@ name: Publish docs
 
 on:
   workflow_run:
-    workflows: [ Release ]
-    types: [ completed ]
+    workflows: [Release]
+    types: [completed]
   push:
     tags:
       - "*-docs@*"
@@ -39,10 +39,7 @@ permissions: {}
 jobs:
   publish:
     if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_repository.full_name == github.repository)
+      github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
     permissions:
       contents: read
     uses: wyrd-company/wyrd.foo/.github/workflows/publish-docs.yml@v2

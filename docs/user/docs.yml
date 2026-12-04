@@ -10,10 +10,7 @@ products:
     docs-version: 0.1.0
     tagline: Keep each T3 Code thread's git commits attributed to the human operator it works for.
     blurb: >-
-      A session-start hook for Claude Code and Codex in shared Wyrd workspaces. It tells the agent
-      which operator its T3 Code thread is registered to, or asks it to have the user register one,
-      so plain git, scripts and hooks commit and push as the right person. It needs the workspace
-      git shim and `git operator` command from workspace-dotfiles.
+      A session-start hook for Claude Code and Codex in shared Wyrd workspaces. It tells the agent which operator its T3 Code thread is registered to, or asks it to have the user register one, so plain git, scripts and hooks commit and push as the right person. It needs the workspace git shim and `git operator` command from workspace-dotfiles.
     status: preview
     category: Git & Review
     nav:
@@ -48,10 +45,7 @@ products:
     docs-version: 0.1.0
     tagline: The mnemonic memory MCP server, with its embedding key read from Vault at start.
     blurb: >-
-      Runs the mnemonic memory server for Claude Code and Codex in Wyrd workspaces. Notes are
-      markdown in git, in a private main vault and in each project's repository. The server starts
-      under envconsul, which reads the workspace's Xolotl key from Vault and gives it to the server
-      alone, so no file or global variable holds it.
+      Runs the mnemonic memory server for Claude Code and Codex in Wyrd workspaces. Notes are markdown in git, in a private main vault and in each project's repository. The server starts under envconsul, which reads the workspace's Xolotl key from Vault and gives it to the server alone, so no file or global variable holds it.
     status: preview
     category: Knowledge & Planning
     highlights:
