@@ -61,7 +61,7 @@ If `envconsul` or the config file is missing, the server exits at start with a m
 
 ## Codex
 
-The Codex plugin runs the same script. Codex gives an MCP server only `HOME`, `PATH`, `USER` and a few more variables, so the plugin forwards the ones that envconsul, the embedding requests and the git shim need: `VAULT_ADDR`, `NODE_EXTRA_CA_CERTS`, `T3CODE_THREAD_ID`, `SSH_AUTH_SOCK`, `GIT_OPERATOR` and `XDG_STATE_HOME`.
+The Codex plugin runs the same script. Codex gives an MCP server only `HOME`, `PATH`, `USER` and a few more variables. The plugin forwards `VAULT_ADDR`, `NODE_EXTRA_CA_CERTS`, `T3CODE_THREAD_ID`, `SSH_AUTH_SOCK`, `OPERATOR` and `XDG_STATE_HOME` for envconsul, embedding requests and the Git shim.
 
 In Wyrd workspaces you don't need to install it. A system config can't install a Codex plugin for each user, so workspaces add the server to `/etc/codex/config.toml` instead, running the plugin's script from the marketplace checkout:
 
@@ -69,7 +69,7 @@ In Wyrd workspaces you don't need to install it. A system config can't install a
 [mcp_servers.mnemonic]
 command = "sh"
 args = ["/usr/local/share/agent-marketplace/plugins/mnemonic/scripts/mnemonic-mcp.sh"]
-env_vars = ["VAULT_ADDR", "NODE_EXTRA_CA_CERTS", "T3CODE_THREAD_ID", "SSH_AUTH_SOCK", "GIT_OPERATOR", "XDG_STATE_HOME"]
+env_vars = ["VAULT_ADDR", "NODE_EXTRA_CA_CERTS", "T3CODE_THREAD_ID", "SSH_AUTH_SOCK", "OPERATOR", "XDG_STATE_HOME"]
 ```
 
 That entry takes the `mnemonic` name before an installed plugin's server does, so installing the plugin in a workspace changes nothing.
@@ -78,4 +78,4 @@ That entry takes the `mnemonic` name before an installed plugin's server does, s
 
 mnemonic commits each note with `git`, through the workspace git shim. In a T3 Code thread, the commit is made as the thread's registered operator. The shim reads the registration at each commit, so if you register with `git operator set <handle>` during a session, mnemonic's next commit uses it. Until a thread has an operator, mnemonic saves notes to disk and logs that the commit failed.
 
-Outside a T3 Code thread, start the harness with the operator set, for example `GIT_OPERATOR=<handle> claude`.
+Outside a T3 Code thread, start the harness with the operator set, for example `OPERATOR=<handle> claude`.
