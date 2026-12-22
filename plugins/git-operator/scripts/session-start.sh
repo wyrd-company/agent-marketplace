@@ -1,6 +1,7 @@
 #!/bin/sh
 # SessionStart hook for Claude Code and Codex: tell the agent which git operator this T3 thread
-# commits as, or that it must ask the user and register one.
+# commits as, or that it commits as its own bot by a Kynes token, or that it must ask the user and
+# register one.
 #
 # The registration itself lives in the workspace's git shim (`git operator`, workspace-dotfiles);
 # this hook only puts it in front of the agent at the start of a session, after a resume, and
@@ -21,6 +22,14 @@ Git operator: this T3 thread ($T3CODE_THREAD_ID) works for ${name:-$handle} (\`$
 Use plain \`git\`; commits and pushes are made as $handle. If you start or message another
 thread, announce yourself as an agent and give this thread id, so it can run
 \`git operator set --from $T3CODE_THREAD_ID\`.
+EOF
+elif bot=$(timeout 5 git operator bot 2>/dev/null) && [ -n "$bot" ]; then
+  cat <<EOF
+Git operator: no person is registered for this T3 thread ($T3CODE_THREAD_ID), and it needs none:
+an operator's Kynes token lets it commit and push as its agent's own bot. Use plain \`git\`, and
+follow the token's directives.
+
+$bot
 EOF
 else
   cat <<EOF

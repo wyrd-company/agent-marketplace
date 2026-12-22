@@ -1,6 +1,6 @@
 # git-operator
 
-A session-start hook for Claude Code and Codex in shared Wyrd workspaces. It tells the agent which human operator its T3 Code thread commits as, or asks it to have the user register one, so plain `git`, scripts and hooks commit and push as the right person.
+A session-start hook for Claude Code and Codex in shared Wyrd workspaces. It tells the agent which human operator its T3 Code thread commits as, or asks it to have the user register one, so plain `git`, scripts and hooks commit and push as the right person. A thread that no person started may hold a Kynes token that lets it commit as its agent's own bot; the hook then repeats what the token says instead.
 
 The registration lives in the workspace git shim and `git operator` command from [workspace-dotfiles](https://github.com/wyrd-company/workspace-dotfiles). This plugin only puts the registration in front of the agent at the start of a session, after a resume and after a compaction. It prints nothing outside a T3 Code thread, or where `git operator` is not installed.
 
@@ -26,7 +26,7 @@ Codex does not run a plugin's hooks until you review and trust them, and it skip
 
 | Element | Harnesses | What it does |
 | --- | --- | --- |
-| `SessionStart` hook | Claude Code, Codex | Adds the thread's operator, or the instruction to register one, to the model's context. |
+| `SessionStart` hook | Claude Code, Codex | Adds the thread's operator, its bot with what its Kynes token says, or the instruction to register an operator, to the model's context. |
 
 ## Layout
 
