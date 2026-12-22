@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://wyrd.foo/schemas/docs/v1.json
-# Products published to wyrd.foo: one entry per plugin whose source lives in this repo. Plugins that
-# live in their own repo (async-codex-mcp, async-claude-agentsdk-mcp) are published from there.
+# Products published to wyrd.foo: one entry per plugin whose source lives in this repo.
 # Each plugin's docs folder is docs/user/<key>/.
 schemaVersion: 1
 products:
