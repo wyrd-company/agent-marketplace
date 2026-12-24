@@ -1,6 +1,6 @@
 {
   "name": "git-operator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keep each T3 Code thread's git commits attributed to the human operator it works for.",
   "author": {
     "name": "Wyrd Company",
