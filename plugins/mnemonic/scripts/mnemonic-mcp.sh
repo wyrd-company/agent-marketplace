@@ -26,4 +26,4 @@ if [ ! -r "$config" ]; then
 fi
 
 exec envconsul -config="$config" -once \
-  npx --yes --package=@danielmarbach/mnemonic-mcp@1.0.0 mnemonic
+  npx --yes --package=@danielmarbach/mnemonic-mcp@1.2.1 mnemonic

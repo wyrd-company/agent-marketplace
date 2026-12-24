@@ -15,7 +15,7 @@ So the plugin starts the server under [envconsul](https://github.com/hashicorp/e
 
 ```sh
 envconsul -config=/etc/mnemonic/config.hcl -once \
-  npx --yes --package=@danielmarbach/mnemonic-mcp@1.0.0 mnemonic
+  npx --yes --package=@danielmarbach/mnemonic-mcp@1.2.1 mnemonic
 ```
 
 envconsul reads the workspace's Xolotl key through the Vault socket in `VAULT_ADDR` and sets it as `EMBED_API_KEY` for the server process alone. `-once` reads the key once at start. If envconsul watched the key, a key change would restart the server and cut the session. A new key takes effect in the next session.
@@ -57,7 +57,7 @@ envconsul reads the workspace's Xolotl key through the Vault socket in `VAULT_AD
 
 If `envconsul` or the config file is missing, the server exits at start with a message on stderr.
 
-`EMBED_BASE_URL` is Xolotl's root, and the provider goes in the model name. mnemonic builds the request URL with `new URL("/v1/embeddings", EMBED_BASE_URL)`, which drops any path in the base URL. After you change the model or the dimensions, run mnemonic's `sync` tool with `force: true`.
+`EMBED_BASE_URL` is Xolotl's root, and the provider goes in the model name. mnemonic keeps any path in the base URL and adds `/v1/embeddings` to it, unless the path already ends in `/v1`. After you change the model or the dimensions, run mnemonic's `sync` tool with `force: true`.
 
 ## Codex
 
