@@ -45,7 +45,7 @@ envconsul reads the workspace's Xolotl key through the Vault socket in `VAULT_AD
       custom = [
         "VAULT_PATH=/home/vscode/mnemonic-vault",
         "EMBED_PROVIDER=openai-compatible",
-        "EMBED_BASE_URL=https://xolotl.internal",
+        "EMBED_BASE_URL=https://xolotl.internal/vercel",
         "EMBED_MODEL=vercel/voyage/voyage-4",
         "EMBED_DIMENSIONS=1024",
       ]
@@ -57,7 +57,7 @@ envconsul reads the workspace's Xolotl key through the Vault socket in `VAULT_AD
 
 If `envconsul` or the config file is missing, the server exits at start with a message on stderr.
 
-`EMBED_BASE_URL` is Xolotl's root, and the provider goes in the model name. mnemonic keeps any path in the base URL and adds `/v1/embeddings` to it, unless the path already ends in `/v1`. After you change the model or the dimensions, run mnemonic's `sync` tool with `force: true`.
+`EMBED_BASE_URL` is the provider's path on Xolotl, and the provider also goes in the model name. mnemonic keeps any path in the base URL and adds `/v1/embeddings` to it, unless the path already ends in `/v1`. After you change the model or the dimensions, run mnemonic's `sync` tool with `force: true`.
 
 ## Codex
 
