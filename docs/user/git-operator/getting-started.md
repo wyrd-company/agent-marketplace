@@ -38,6 +38,8 @@ git operator show
 
 `git operator show` prints the handle registered to that thread.
 
+An agent that has a Kynes token from you with the grant `operator=your-handle` registers its own thread, so you do not have to open it.
+
 ## What the hook shows
 
-At session start, after a resume, and after compaction, the hook tells the agent which operator the thread is registered to. If the thread has no operator but holds a Kynes token that lets it commit as its agent's own bot, the hook repeats what the token says. If it has neither, the hook tells the agent to ask for your handle and register it. The hook stays silent outside T3 Code and in workspaces without `git operator`.
+At session start, after a resume, and after compaction, the hook tells the agent which operator the thread is registered to. If the thread has no operator but holds a Kynes token that lets it commit as its agent's own bot, the hook repeats what the token says. If it has neither, the hook tells the agent to register itself with a Kynes token that names you as its operator, or else to ask for your handle and register it. The hook stays silent outside T3 Code and in workspaces without `git operator`.

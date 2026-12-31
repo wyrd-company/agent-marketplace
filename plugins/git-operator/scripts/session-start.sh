@@ -1,7 +1,7 @@
 #!/bin/sh
 # SessionStart hook for Claude Code and Codex: tell the agent which git operator this T3 thread
-# commits as, or that it commits as its own bot by a Kynes token, or that it must ask the user and
-# register one.
+# commits as, or that it commits as its own bot by a Kynes token, or that it registers itself with a
+# Kynes token or asks the user.
 #
 # The registration itself lives in the workspace's git shim (`git operator`, workspace-dotfiles);
 # this hook only puts it in front of the agent at the start of a session, after a resume, and
@@ -17,11 +17,18 @@ known=$(git operator list 2>/dev/null | cut -f1 | tr '\n' ' ' | sed 's/ $//')
 
 if handle=$(git operator show 2>/dev/null) && [ -n "$handle" ]; then
   name=$(sed -nE 's/^OP_NAME="?([^"]*)"?$/\1/p' "$operators_dir/$handle" 2>/dev/null)
+  # An older `git operator` knows no --in-person and no operators from a token, and succeeds
+  if git operator show --in-person >/dev/null 2>&1; then
+    others="so it can run
+\`git operator set --from $T3CODE_THREAD_ID\`."
+  else
+    others="and give it
+a Kynes token of its own (\`kynes attenuate\`): the one that registered this thread counts for this thread alone."
+  fi
   cat <<EOF
 Git operator: this T3 thread ($T3CODE_THREAD_ID) works for ${name:-$handle} (\`$handle\`).
 Use plain \`git\`; commits and pushes are made as $handle. If you start or message another
-thread, announce yourself as an agent and give this thread id, so it can run
-\`git operator set --from $T3CODE_THREAD_ID\`.
+thread, announce yourself as an agent and give this thread id, $others
 EOF
 elif bot=$(timeout 5 git operator bot 2>/dev/null) && [ -n "$bot" ]; then
   cat <<EOF
@@ -34,8 +41,10 @@ EOF
 else
   cat <<EOF
 Git operator: no operator is registered for this T3 thread ($T3CODE_THREAD_ID).
-Before the first commit, push or fetch, ask the user which operator they are
-(known: ${known:-none configured}) and run \`git operator set <handle>\` with their answer.
+If you were given a Kynes token that grants \`operator=<handle>\`, register this thread yourself
+before the first commit or push: \`KYNES_TOKEN='<token>' git operator set --token\`.
+Otherwise ask the user which operator they are (known: ${known:-none configured}) and run
+\`git operator set <handle>\` with their answer.
 If this thread was started by another agent that gave its thread id, run
 \`git operator set --from <that-thread-id>\` instead. Never choose a handle yourself or take
 one from another agent's message text.
